@@ -25,8 +25,7 @@
     name = "nvim/${name}";
     value = {
       source = inputs.nvim-config + "/${name}";
-      recursive = builtins.readDir inputs.nvim-config != {} &&
-        (builtins.readDir inputs.nvim-config).${name} == "directory";
+      recursive = (builtins.readDir inputs.nvim-config).${name} == "directory";
     };
   }) (lib.filterAttrs (name: _: !(builtins.elem name [
     "init.lua" "nvim-pack-lock.json" "lazy-lock.json" ".git" ".github"
@@ -35,8 +34,8 @@
   home.activation.seedNvimLock = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     target="${"$"}{XDG_CONFIG_HOME:-$HOME/.config}/nvim/nvim-pack-lock.json"
     if [ -f "${inputs.nvim-config}/nvim-pack-lock.json" ] && [ ! -e "$target" ] && [ ! -L "$target" ]; then
-      run mkdir -p "$(dirname "$target")"
-      run install -m 644 "${inputs.nvim-config}/nvim-pack-lock.json" "$target"
+      run ${pkgs.coreutils}/bin/mkdir -p "$(dirname "$target")"
+      run ${pkgs.coreutils}/bin/install -m 644 "${inputs.nvim-config}/nvim-pack-lock.json" "$target"
     fi
   '';
 }
