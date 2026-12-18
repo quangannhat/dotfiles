@@ -33,9 +33,23 @@ To roll back an activated system generation, use
 
 ## Next steps
 
-- Inspect and migrate existing Neovim and tmux configuration.
+- Migrate existing tmux configuration.
 - Add development tools only as needed.
 - Introduce flakes for pinned inputs when ready.
 - Consider Home Manager when user-level configuration becomes repetitive.
 
 This initial module has not been built or tested on NixOS-WSL.
+
+## Neovim configuration
+
+Run as your regular user after rebuilding:
+
+```sh
+bash ~/dotfiles/nix/setup-nvim.sh
+```
+
+This clones the april_2026 branch of the separate nvim repository and checks
+out a pinned revision. Existing configuration is never overwritten.
+Plugin installation and external tools are not yet managed by Nix.
+Review machine-specific paths and embedded database credentials in the
+upstream configuration before use. Neovim startup has not been tested.
